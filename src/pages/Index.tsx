@@ -1,13 +1,48 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React, { useState } from 'react';
+import { AuthForm } from '@/components/AuthForm';
+import { DashboardLayout } from '@/components/DashboardLayout';
+import { DonorDashboard } from '@/components/DonorDashboard';
+import { ReceiverDashboard } from '@/components/ReceiverDashboard';
+import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+
+const AppContent = () => {
+  const { user, isLoading } = useAuth();
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading BloodBank...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-primary-glow/5 p-4">
+        <AuthForm 
+          mode={authMode} 
+          onToggleMode={() => setAuthMode(authMode === 'login' ? 'register' : 'login')} 
+        />
+      </div>
+    );
+  }
+
+  return (
+    <DashboardLayout>
+      {user.role === 'donor' ? <DonorDashboard /> : <ReceiverDashboard />}
+    </DashboardLayout>
+  );
+};
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 };
 
