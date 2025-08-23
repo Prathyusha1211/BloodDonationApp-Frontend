@@ -16,8 +16,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children, 
   notifications = 0 
 }) => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const switchRole = (newRole: 'donor' | 'receiver') => {
+    updateUser({ role: newRole });
+  };
 
   if (!user) return null;
 
@@ -64,6 +68,28 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-4">
+            {/* Role Navigation */}
+            <div className="flex items-center space-x-2 mr-4">
+              <Button
+                variant={user?.role === 'donor' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => switchRole('donor')}
+                className="flex items-center gap-2"
+              >
+                <Heart className="w-4 h-4" />
+                Donor
+              </Button>
+              <Button
+                variant={user?.role === 'receiver' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => switchRole('receiver')}
+                className="flex items-center gap-2"
+              >
+                <User className="w-4 h-4" />
+                Receiver
+              </Button>
+            </div>
+
             {/* Notifications */}
             <Button variant="ghost" size="sm" className="relative">
               <Bell className="w-5 h-5" />
@@ -108,6 +134,37 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               </SheetTrigger>
               <SheetContent side="right" className="w-80">
                 <div className="space-y-6 mt-6">
+                  {/* Role Navigation for Mobile */}
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-foreground">Switch Role:</p>
+                    <div className="flex space-x-2">
+                      <Button
+                        variant={user?.role === 'donor' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => {
+                          switchRole('donor');
+                          setIsMenuOpen(false);
+                        }}
+                        className="flex-1 flex items-center gap-2"
+                      >
+                        <Heart className="w-4 h-4" />
+                        Donor
+                      </Button>
+                      <Button
+                        variant={user?.role === 'receiver' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => {
+                          switchRole('receiver');
+                          setIsMenuOpen(false);
+                        }}
+                        className="flex-1 flex items-center gap-2"
+                      >
+                        <User className="w-4 h-4" />
+                        Receiver
+                      </Button>
+                    </div>
+                  </div>
+
                   {/* User Profile Card */}
                   <Card>
                     <CardContent className="p-4">
