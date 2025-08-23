@@ -1,6 +1,5 @@
 import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Users } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -19,67 +18,62 @@ export const RoleSelection = () => {
           <p className="text-muted-foreground">How would you like to help save lives today?</p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-8">
           <Card 
-            className="cursor-pointer transition-all hover:scale-105 hover:shadow-lg border-2 hover:border-primary"
+            className="cursor-pointer transition-all hover:scale-105 hover:shadow-xl border-2 hover:border-primary group bg-gradient-to-br from-primary/5 to-primary-glow/10"
             onClick={() => handleRoleSelect('donor')}
           >
-            <CardHeader className="text-center space-y-4">
-              <div className="mx-auto w-16 h-16 bg-gradient-to-br from-primary to-primary-glow rounded-full flex items-center justify-center">
-                <Heart className="w-8 h-8 text-primary-foreground" />
+            <CardContent className="p-8 text-center">
+              <div className="mx-auto w-20 h-20 bg-gradient-to-br from-primary to-primary-glow rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Heart className="w-10 h-10 text-primary-foreground" />
               </div>
-              <div>
-                <CardTitle className="text-xl font-bold text-foreground">Blood Donor</CardTitle>
-                <CardDescription className="text-muted-foreground">
-                  Donate blood and help save lives in your community
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="text-center">
-              <ul className="text-sm text-muted-foreground space-y-2 mb-6">
-                <li>• Receive notifications for blood requests</li>
-                <li>• Track your donation history</li>
-                <li>• Find nearby donation centers</li>
-                <li>• Help patients in emergency situations</li>
+              <h3 className="text-2xl font-bold text-foreground mb-3">Blood Donor</h3>
+              <p className="text-muted-foreground mb-6">
+                Donate blood and help save lives in your community
+              </p>
+              <ul className="text-sm text-muted-foreground space-y-3">
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
+                  Receive notifications for blood requests
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
+                  Track your donation history
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
+                  Help patients in emergency situations
+                </li>
               </ul>
-              <Button 
-                className="w-full bg-gradient-to-r from-primary to-primary-glow hover:from-primary-glow hover:to-primary"
-                onClick={() => handleRoleSelect('donor')}
-              >
-                I Want to Donate
-              </Button>
             </CardContent>
           </Card>
 
           <Card 
-            className="cursor-pointer transition-all hover:scale-105 hover:shadow-lg border-2 hover:border-primary"
+            className="cursor-pointer transition-all hover:scale-105 hover:shadow-xl border-2 hover:border-secondary group bg-gradient-to-br from-secondary/5 to-secondary/10"
             onClick={() => handleRoleSelect('receiver')}
           >
-            <CardHeader className="text-center space-y-4">
-              <div className="mx-auto w-16 h-16 bg-gradient-to-br from-secondary to-secondary/80 rounded-full flex items-center justify-center">
-                <Users className="w-8 h-8 text-secondary-foreground" />
+            <CardContent className="p-8 text-center">
+              <div className="mx-auto w-20 h-20 bg-gradient-to-br from-secondary to-secondary/80 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Users className="w-10 h-10 text-secondary-foreground" />
               </div>
-              <div>
-                <CardTitle className="text-xl font-bold text-foreground">Blood Receiver</CardTitle>
-                <CardDescription className="text-muted-foreground">
-                  Request blood for yourself or loved ones when needed
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="text-center">
-              <ul className="text-sm text-muted-foreground space-y-2 mb-6">
-                <li>• Submit urgent blood requests</li>
-                <li>• Find nearby eligible donors</li>
-                <li>• Track request status in real-time</li>
-                <li>• Connect directly with donors</li>
+              <h3 className="text-2xl font-bold text-foreground mb-3">Blood Receiver</h3>
+              <p className="text-muted-foreground mb-6">
+                Request blood for yourself or loved ones when needed
+              </p>
+              <ul className="text-sm text-muted-foreground space-y-3">
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-secondary rounded-full"></div>
+                  Submit urgent blood requests
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-secondary rounded-full"></div>
+                  Find nearby eligible donors
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <div className="w-2 h-2 bg-secondary rounded-full"></div>
+                  Track request status in real-time
+                </li>
               </ul>
-              <Button 
-                variant="secondary"
-                className="w-full"
-                onClick={() => handleRoleSelect('receiver')}
-              >
-                I Need Blood
-              </Button>
             </CardContent>
           </Card>
         </div>
