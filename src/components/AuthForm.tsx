@@ -66,7 +66,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, onToggleMode }) => {
           email: formData.email,
           phone: formData.phone,
           bloodGroup: formData.bloodGroup,
-          role: formData.role,
+          role: undefined, // Role will be selected after registration
           location: {
             lat: 40.7128,
             lng: -74.0060,
@@ -159,21 +159,6 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, onToggleMode }) => {
                 </Select>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="role">I want to</Label>
-                <Select 
-                  value={formData.role} 
-                  onValueChange={(value: 'donor' | 'receiver') => setFormData({...formData, role: value})}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="donor">Donate Blood</SelectItem>
-                    <SelectItem value="receiver">Request Blood</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
 
               <div className="space-y-2">
                 <Label htmlFor="address" className="flex items-center gap-2">

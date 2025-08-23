@@ -3,6 +3,7 @@ import { AuthForm } from '@/components/AuthForm';
 import { DashboardLayout } from '@/components/DashboardLayout';
 import { DonorDashboard } from '@/components/DonorDashboard';
 import { ReceiverDashboard } from '@/components/ReceiverDashboard';
+import { RoleSelection } from '@/components/RoleSelection';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 
 const AppContent = () => {
@@ -29,6 +30,11 @@ const AppContent = () => {
         />
       </div>
     );
+  }
+
+  // Show role selection if user hasn't selected a role yet
+  if (!user.role) {
+    return <RoleSelection />;
   }
 
   return (

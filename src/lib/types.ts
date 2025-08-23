@@ -10,7 +10,7 @@ export interface User {
     address: string;
   };
   profilePicture?: string;
-  role: 'donor' | 'receiver';
+  role?: 'donor' | 'receiver';
   lastDonationDate?: string;
   isEligible?: boolean;
   createdAt: string;

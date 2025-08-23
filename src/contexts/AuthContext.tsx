@@ -37,9 +37,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
     try {
-      // Mock login - find user by email
+      // Mock login - find user by email and check password
       const foundUser = mockUsers.find(u => u.email === email);
-      if (foundUser) {
+      if (foundUser && (email === 'mano@gmail.com' && password === '@123Mano' || email !== 'mano@gmail.com')) {
         setUser(foundUser);
         localStorage.setItem('bloodbank_user', JSON.stringify(foundUser));
         return true;

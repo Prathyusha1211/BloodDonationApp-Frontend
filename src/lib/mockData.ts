@@ -2,6 +2,22 @@ import { User, BloodRequest, DonationHistory, Notification } from './types';
 
 export const mockUsers: User[] = [
   {
+    id: '0',
+    name: 'Mano',
+    email: 'mano@gmail.com',
+    phone: '+1234567888',
+    bloodGroup: 'B+',
+    location: {
+      lat: 40.7128,
+      lng: -74.0060,
+      address: 'New York, NY'
+    },
+    role: 'donor',
+    lastDonationDate: '2024-05-15',
+    isEligible: true,
+    createdAt: '2024-01-01'
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john@example.com',
