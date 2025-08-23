@@ -6,8 +6,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/contexts/AuthContext';
 import { BloodGroup } from '@/lib/types';
-import { Heart, MapPin, Phone, Mail, User } from 'lucide-react';
+import { Heart, MapPin, Mail, User } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+
+const countryCode = [
+  { code: '+1', country: 'US' },
+  { code: '+91', country: 'IN' },
+  { code: '+44', country: 'UK' },
+  { code: '+61', country: 'AU' },
+  { code: '+86', country: 'CN' },
+  { code: '+81', country: 'JP' },
+  { code: '+49', country: 'DE' },
+  { code: '+33', country: 'FR' },
+  { code: '+7', country: 'RU' },
+  { code: '+55', country: 'BR' }
+];
 
 const bloodGroups: BloodGroup[] = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
@@ -25,10 +38,10 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, onToggleMode }) => {
     name: '',
     email: '',
     phone: '',
+    countryCode: '+1',
     password: '',
     confirmPassword: '',
     bloodGroup: '' as BloodGroup,
-    role: 'donor' as 'donor' | 'receiver',
     address: ''
   });
 
@@ -64,7 +77,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, onToggleMode }) => {
         const success = await register({
           name: formData.name,
           email: formData.email,
-          phone: formData.phone,
+          phone: formData.countryCode + formData.phone,
           bloodGroup: formData.bloodGroup,
           role: undefined, // Role will be selected after registration
           location: {
@@ -128,17 +141,35 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, onToggleMode }) => {
 
               <div className="space-y-2">
                 <Label htmlFor="phone" className="flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
+                  <span>📞</span>
                   Phone Number
                 </Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                  required
-                  placeholder="+1 (555) 123-4567"
-                />
+                <div className="flex gap-2">
+                  <Select 
+                    value={formData.countryCode} 
+                    onValueChange={(value) => setFormData({...formData, countryCode: value})}
+                  >
+                    <SelectTrigger className="w-24">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {countryCode.map((item) => (
+                        <SelectItem key={item.code} value={item.code}>
+                          {item.code}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    className="flex-1"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    required
+                    placeholder="123-456-7890"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
